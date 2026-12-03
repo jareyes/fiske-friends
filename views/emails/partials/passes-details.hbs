@@ -1,0 +1,12 @@
+{{!-- The museum, what the pass covers, and what to know before going. For the pass emails. --}}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0;background:#eef3fa;border-radius:8px;">
+  <tr>
+    <td style="padding:16px 18px;">
+      <p style="margin:0 0 6px;font-weight:bold;color:#004d99;">{{museum_name}}</p>
+      {{#if benefit}}<p style="margin:0 0 8px;">{{benefit}}</p>{{/if}}
+      {{#if instructions}}<p style="margin:0 0 8px;">{{instructions}}</p>{{/if}}
+      {{#if hours_note}}<p style="margin:0 0 8px;font-size:14px;color:#5b6577;">{{hours_note}}</p>{{/if}}
+      <p style="margin:0;font-size:14px;color:#5b6577;">{{museum_address}}{{#if museum_phone}} &middot; {{museum_phone}}{{/if}}{{#if website}} &middot; <a href="{{website}}" style="color:#004d99;">Museum website</a>{{/if}}</p>
+    </td>
+  </tr>
+</table>

@@ -1,0 +1,16 @@
+<div class="admin passes-desk">
+  <div class="admin-head"><h1>Museums</h1></div>
+  {{> passes-desk-nav}}
+  {{#if message}}<p class="admin-flash" role="status">{{message}}</p>{{/if}}
+  <ul class="admin-cards">
+    {{#each museums}}
+    <li>
+      <a class="admin-card" href="/{{@root.mounts.passes}}/desk/museums/{{slug}}">
+        <strong>{{name}}</strong>
+        <span>{{#if is_coupon}}Coupons: {{coupons_left}} in the drawer{{else}}{{copies}} pass{{#unless (eq copies 1)}}es{{/unless}}{{/if}}{{#if season}} &middot; {{season}}{{/if}}</span>
+        <span class="admin-chips">{{#unless is_active}}<span class="admin-chip admin-chip-draft">Hidden</span>{{/unless}}</span>
+      </a>
+    </li>
+    {{/each}}
+  </ul>
+</div>

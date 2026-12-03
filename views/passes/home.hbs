@@ -1,0 +1,43 @@
+<div class="passes">
+  <h1>Museum passes</h1>
+  {{#if message}}<p class="passes-flash" role="status">{{message}}</p>{{/if}}
+  <p class="passes-lede">Borrow a pass with your {{rules.library_name}} card for free or discounted admission to museums
+    around the area. The Friends of the Fiske Free Library bought these passes for the library.</p>
+
+  <h2>How it works</h2>
+  <ol class="passes-steps">
+    <li><strong>Pick a museum and a pickup day,</strong> up to {{rules.max_advance_days}} days ahead.</li>
+    <li><strong>Pick up the pass at the library desk</strong> on that day. Bring your library card.</li>
+    <li><strong>Bring it back within {{rules.loan_days}} days.</strong> No renewals. Coupons are yours to keep.</li>
+  </ol>
+
+  <h2>The museums</h2>
+  {{#if museums}}
+  <ul class="passes-museums">
+    {{#each museums}}
+    <li>
+      <a class="passes-museum-card" href="/{{@root.mounts.passes}}/{{slug}}">
+        <strong>{{name}}</strong>
+        <span>{{benefit}}</span>
+        <span class="passes-tags">
+          {{#if is_coupon}}<span class="passes-tag">Coupon: yours to keep</span>{{else}}<span class="passes-tag">Pass: bring it back</span>{{/if}}
+          {{#if season}}<span class="passes-tag">{{season}}</span>{{/if}}
+        </span>
+        <span class="passes-cta">Choose a pickup day &rarr;</span>
+      </a>
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="passes-empty">No passes are available right now. Check back soon!</p>
+  {{/if}}
+
+  <h2>Good to know</h2>
+  <ul class="passes-notes">
+    <li>Each library card can have one pass reserved or checked out at a time, and borrow the same museum's pass once every {{rules.repeat_days}} days.</li>
+    <li>If a pass isn't picked up on its day, it goes to the next person.</li>
+    <li>A lost pass costs the museum's replacement price.</li>
+    <li>Museum hours change, so check the museum's website before you go.</li>
+    <li>Questions? Call the library at {{rules.library_phone}}.</li>
+  </ul>
+</div>

@@ -1,0 +1,33 @@
+<div class="admin passes-desk">
+  <div class="admin-head"><h1>Library closures</h1></div>
+  {{> passes-desk-nav}}
+  {{#if message}}<p class="admin-flash" role="status">{{message}}</p>{{/if}}
+  <p class="admin-help">The library is always closed {{closed_weekdays}}. Add holidays and other closed days here: passes can't be picked up those days, and due dates skip them. Reservations already made aren't moved.</p>
+
+  <form class="admin-form" method="post" action="/{{mounts.passes}}/desk/closures">
+    <div class="admin-row">
+      <label class="admin-field"><span>Date</span><input type="date" name="date" required min="{{today_date}}"></label>
+      <label class="admin-field"><span>Why <small>Optional, like "Christmas"</small></span><input type="text" name="note" maxlength="100"></label>
+    </div>
+    <button class="admin-button" type="submit">Add closure</button>
+  </form>
+
+  <h2 class="admin-h2">Coming up</h2>
+  {{#if closures}}
+  <ul class="passes-list">
+    {{#each closures}}
+    <li class="passes-row">
+      <div class="passes-row-what"><strong>{{label}}, {{year}}</strong>{{#if note}}<span class="admin-muted">{{note}}</span>{{/if}}</div>
+      <div class="passes-row-actions">
+        <form method="post" action="/{{@root.mounts.passes}}/desk/closures/remove">
+          <input type="hidden" name="date" value="{{this.date}}">
+          <button class="admin-button admin-button-quiet" type="submit">Remove</button>
+        </form>
+      </div>
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="admin-empty">No closures added.</p>
+  {{/if}}
+</div>

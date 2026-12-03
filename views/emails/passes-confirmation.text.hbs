@@ -1,0 +1,18 @@
+You're set{{#if first_name}}, {{first_name}}{{/if}}!
+
+{{#if is_coupon}}
+Pick up your coupon at the {{library_name}} desk on {{pickup}}. Bring your library card (the one ending in {{card_last4}}). The coupon is yours to keep: hand it in at the museum.
+{{else}}
+Pick up your pass at the {{library_name}} desk on {{pickup}}. Bring your library card (the one ending in {{card_last4}}).
+
+The pass is due back on {{due}}. There are no renewals, and someone may be waiting for it. If we're closed when you bring it back, use the book drop.
+{{/if}}
+
+{{> passes-details-text}}
+
+{{#if cancel_link}}
+Can't make it? Please cancel, so someone else can go:
+{{cancel_link}}
+{{/if}}
+
+Questions? Call the {{library_name}} at {{library_phone}}, or stop by at {{library_address}}.

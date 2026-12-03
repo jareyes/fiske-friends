@@ -1,0 +1,61 @@
+<div class="admin passes-desk">
+  <div class="admin-head">
+    <h1>Museum passes</h1>
+    <a class="admin-button" href="/{{mounts.passes}}/desk/reserve">+ Reserve for someone</a>
+  </div>
+  {{> passes-desk-nav}}
+  {{#if message}}<p class="admin-flash" role="status">{{message}}</p>{{/if}}
+  <p class="admin-muted">{{today_long}}{{#unless library_open}} &middot; <b class="admin-attention">The library is closed today</b>{{/unless}}</p>
+
+  <h2 class="admin-h2">Picking up today</h2>
+  {{#if pickups}}
+  <ul class="passes-list">{{#each pickups}}{{> passes-desk-row actions="pickup"}}{{/each}}</ul>
+  {{else}}
+  <p class="admin-empty">No pickups today.</p>
+  {{/if}}
+
+  {{#if missed}}
+  <h2 class="admin-h2">Missed pickups</h2>
+  <p class="admin-help">These weren't picked up on their day, and they no longer hold the pass. Any you don't mark become no-shows automatically.</p>
+  <ul class="passes-list">{{#each missed}}{{> passes-desk-row actions="missed"}}{{/each}}</ul>
+  {{/if}}
+
+  <h2 class="admin-h2">Passes out{{#if overdue_count}} <b class="admin-attention">&middot; {{overdue_count}} overdue</b>{{/if}}</h2>
+  {{#if out}}
+  <ul class="passes-list">{{#each out}}{{> passes-desk-row actions="out"}}{{/each}}</ul>
+  {{else}}
+  <p class="admin-empty">Every pass is in the drawer.</p>
+  {{/if}}
+
+  <h2 class="admin-h2">Walk-in checkout</h2>
+  <p class="admin-help">For someone at the desk without a reservation. The pass is marked out today and blocks the calendar for the loan. Check it out in Atriuum too.</p>
+  <form class="admin-form passes-walk-in" method="post" action="/{{mounts.passes}}/desk/walk-in">
+    <div class="admin-row">
+      <label class="admin-field">
+        <span>Museum</span>
+        <select name="museum_id" required>
+          {{#each museums}}<option value="{{museum_id}}">{{name}}{{#if is_coupon}} ({{coupons_available}} coupons){{/if}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="admin-field"><span>Name <small>Optional</small></span><input type="text" name="name" maxlength="100"></label>
+      <label class="admin-field"><span>Card number <small>Optional; counts toward the card's limits</small></span><input type="text" name="card" inputmode="numeric" maxlength="40"></label>
+    </div>
+    <button class="admin-button" type="submit">Check out now</button>
+  </form>
+
+  <h2 class="admin-h2">Coming up</h2>
+  {{#if upcoming}}
+  <ul class="passes-list">{{#each upcoming}}{{> passes-desk-row actions="upcoming"}}{{/each}}</ul>
+  {{else}}
+  <p class="admin-empty">Nothing reserved yet.</p>
+  {{/if}}
+
+  {{#if coupons}}
+  <h2 class="admin-h2">Coupons</h2>
+  <ul class="passes-coupons">
+    {{#each coupons}}
+    <li><a href="/{{@root.mounts.passes}}/desk/museums/{{slug}}">{{name}}</a>: {{coupons_left}} in the drawer, {{coupons_available}} not yet reserved{{#unless coupons_available}} <b class="admin-attention">&middot; time to get more</b>{{/unless}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+</div>

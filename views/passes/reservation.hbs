@@ -1,0 +1,38 @@
+<div class="passes">
+  {{#if reservation}}
+    {{#if just_cancelled}}
+    <h1>Cancelled</h1>
+    <p>Your {{reservation.museum_name}} reservation for {{reservation.pickup_long}} is cancelled. Thanks for letting someone else go!</p>
+    <p><a href="/{{mounts.passes}}">See the museum passes</a></p>
+    {{else}}
+    {{#if error}}<p class="passes-errors" role="alert">{{error}}</p>{{/if}}
+    {{#if just_reserved}}
+    <h1>You're set!</h1>
+    {{#if reservation.email}}<p>We're emailing a confirmation to <strong>{{reservation.email}}</strong>.</p>{{/if}}
+    {{else}}
+    <h1>Your reservation</h1>
+    {{/if}}
+    <div class="passes-summary">
+      <p><strong>{{reservation.museum_name}}</strong></p>
+      {{#if reservation.is_reserved}}
+      <p>Pick up at the {{rules.library_name}} desk: <strong>{{reservation.pickup_long}}</strong>. Bring your library card (the one ending in {{reservation.card_last4}}).</p>
+      {{#if reservation.due_long}}<p>Bring it back by: <strong>{{reservation.due_long}}</strong></p>{{else}}<p>It's a coupon, so it's yours to keep.</p>{{/if}}
+      {{else}}
+      <p>This reservation is {{lowercase reservation.status_name}}.</p>
+      {{/if}}
+    </div>
+    {{#if museum.instructions}}<p>{{museum.instructions}}</p>{{/if}}
+    {{#if reservation.is_reserved}}
+    <form class="passes-cancel" method="post" action="/{{mounts.passes}}/cancel/{{token}}">
+      <p>{{#if asking_to_cancel}}Can't make it? Cancel, so someone else can go.{{else}}Plans change? You can cancel here, or with the link in your email.{{/if}}</p>
+      <button class="passes-button-quiet" type="submit">Cancel my reservation</button>
+    </form>
+    {{/if}}
+    <p class="passes-muted">Questions? Call the library at {{rules.library_phone}}.</p>
+    {{/if}}
+  {{else}}
+  <h1>That link has expired</h1>
+  <p>Reservation links work until the end of the pickup day. To change a reservation, call the library at {{rules.library_phone}}.</p>
+  <p><a href="/{{mounts.passes}}">See the museum passes</a></p>
+  {{/if}}
+</div>

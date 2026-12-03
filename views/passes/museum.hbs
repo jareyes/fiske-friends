@@ -1,0 +1,34 @@
+<div class="passes">
+  <p class="passes-back"><a href="/{{mounts.passes}}">&larr; All museum passes</a></p>
+  <h1>{{museum.name}}</h1>
+  {{#if message}}<p class="passes-flash" role="status">{{message}}</p>{{/if}}
+
+  <div class="passes-about">
+    <p>{{museum.benefit}}</p>
+    {{#if museum.instructions}}<p>{{museum.instructions}}</p>{{/if}}
+    {{#if museum.hours_note}}<p class="passes-muted">{{museum.hours_note}}</p>{{/if}}
+    <p class="passes-muted">{{museum.address}}{{#if museum.phone}} &middot; {{museum.phone}}{{/if}}{{#if museum.website}} &middot; <a href="{{museum.website}}" target="_blank" rel="noopener">Museum website</a>{{/if}}</p>
+  </div>
+
+  <h2>Choose a pickup day</h2>
+  <p>{{#if museum.is_coupon}}Pick up the coupon at the library desk on the day you choose. It's yours to keep.{{else}}Pick up the pass at the library desk on the day you choose, and bring it back within {{rules.loan_days}} days.{{/if}}</p>
+  {{#if any_open}}
+  <table class="passes-calendar">
+    <thead>
+      <tr><th scope="col" abbr="Sunday">Sun</th><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th></tr>
+    </thead>
+    <tbody>
+      {{#each weeks}}
+      <tr>
+        {{#each this}}
+        <td>{{#if this}}{{#if ok}}<a class="passes-day is-open" href="/{{@root.mounts.passes}}/{{@root.museum.slug}}/reserve?date={{this.date}}" aria-label="{{label}}, available">{{#if month}}<small>{{month}}</small>{{/if}}{{day_number}}</a>{{else}}<span class="passes-day is-{{reason}}" aria-label="{{label}}, not available">{{#if month}}<small>{{month}}</small>{{/if}}{{day_number}}</span>{{/if}}{{/if}}</td>
+        {{/each}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <p class="passes-legend"><span class="passes-day is-open" aria-hidden="true">7</span> Open: tap to reserve <span class="passes-day is-taken" aria-hidden="true">7</span> Taken, or the library is closed</p>
+  {{else}}
+  <p class="passes-empty">{{#if museum.season}}This pass can be picked up {{museum.season}}. Check back then!{{else}}{{#if museum.is_coupon}}All the coupons are spoken for right now. Check back soon.{{else}}No pickup days are open in the next {{rules.max_advance_days}} days. Check back soon.{{/if}}{{/if}}</p>
+  {{/if}}
+</div>

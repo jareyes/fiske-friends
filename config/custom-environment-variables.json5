@@ -1,6 +1,9 @@
 // Settings that can come from environment variables, so secrets can live in the server's env file
 // instead of in a config file. Anything set here overrides config/default.json5 and local.json5.
 {
+  passes: {
+    card_salt: "PASSES_CARD_SALT",
+  },
   session: {
     secret: "SESSION_SECRET",
   },

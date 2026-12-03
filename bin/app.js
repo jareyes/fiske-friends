@@ -42,6 +42,7 @@ function create(sqlite) {
     // Template context middleware
     app.use(middleware.template_mounts);
     app.use(middleware.template_session_user);
+    app.use(middleware.template_permissions(sqlite));
     
     // Routes
     app.use(routes(sqlite));

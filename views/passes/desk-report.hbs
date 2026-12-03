@@ -1,0 +1,22 @@
+<div class="admin passes-desk">
+  <div class="admin-head"><h1>Report</h1></div>
+  {{> passes-desk-nav}}
+  <p class="admin-help">Counts by the month of the pickup day. Patrons' details are deleted {{purge_after_days}} days after pickup, but these numbers stay.</p>
+  {{#if months}}
+  {{#each months}}
+  <h2 class="admin-h2">{{label}}</h2>
+  <div class="passes-table-wrap">
+    <table class="passes-table">
+      <thead><tr><th scope="col">Museum</th><th scope="col">Reserved</th><th scope="col">Walk-ins</th><th scope="col">Picked up</th><th scope="col">No-shows</th><th scope="col">Cancelled</th></tr></thead>
+      <tbody>
+        {{#each rows}}
+        <tr><th scope="row">{{museum_name}}</th><td>{{reservations}}</td><td>{{walk_ins}}</td><td>{{picked_up}}</td><td>{{no_shows}}</td><td>{{cancelled}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{/each}}
+  {{else}}
+  <p class="admin-empty">Nothing yet.</p>
+  {{/if}}
+</div>

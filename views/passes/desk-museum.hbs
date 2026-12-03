@@ -1,0 +1,45 @@
+<div class="admin passes-desk">
+  <p><a href="/{{mounts.passes}}/desk/museums">&larr; All museums</a></p>
+  <div class="admin-head">
+    <h1>{{museum.name}}</h1>
+    {{#if museum.is_active}}<a href="/{{mounts.passes}}/{{museum.slug}}">See its page</a>{{/if}}
+  </div>
+  {{#if errors}}
+  <div class="admin-errors" role="alert">
+    <p><strong>Please fix:</strong></p>
+    <ul>{{#each errors}}<li>{{this}}</li>{{/each}}</ul>
+  </div>
+  {{/if}}
+
+  <form class="admin-form" method="post" action="/{{mounts.passes}}/desk/museums/{{museum.slug}}">
+    <fieldset>
+      <legend>What patrons see</legend>
+      <label class="admin-field"><span>Name</span><input type="text" name="name" required maxlength="120" value="{{form.name}}"></label>
+      <label class="admin-field"><span>What the pass covers</span><textarea name="benefit" rows="2" maxlength="500">{{form.benefit}}</textarea></label>
+      <label class="admin-field"><span>How to use it <small>Timed tickets, what to show at the door</small></span><textarea name="instructions" rows="3" maxlength="1000">{{form.instructions}}</textarea></label>
+      <label class="admin-field"><span>Hours <small>A short note; the museum's website has the details</small></span><input type="text" name="hours_note" maxlength="500" value="{{form.hours_note}}"></label>
+      <div class="admin-row">
+        <label class="admin-field"><span>Address</span><input type="text" name="address" maxlength="200" value="{{form.address}}"></label>
+        <label class="admin-field"><span>Phone</span><input type="text" name="phone" maxlength="40" value="{{form.phone}}"></label>
+      </div>
+      <label class="admin-field"><span>Website</span><input type="text" name="website" maxlength="200" value="{{form.website}}" placeholder="https://"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Lending</legend>
+      <div class="admin-row">
+        {{#if museum.is_coupon}}
+        <label class="admin-field"><span>Coupons in the drawer <small>{{museum.coupons_available}} not yet reserved</small></span><input type="number" name="coupons_left" min="0" max="1000" required value="{{#if form.coupons_left}}{{form.coupons_left}}{{else}}0{{/if}}"></label>
+        {{else}}
+        <label class="admin-field"><span>Number of passes</span><input type="number" name="copies" min="0" max="20" required value="{{form.copies}}"></label>
+        {{/if}}
+        <label class="admin-field"><span>Replacement cost <small>Dollars</small></span><input type="text" name="replacement_usd" inputmode="numeric" maxlength="10" value="{{form.replacement_usd}}"></label>
+      </div>
+      <div class="admin-row">
+        <label class="admin-field"><span>Season starts <small>Month-day, like 06-01</small></span><input type="text" name="season_start" maxlength="5" placeholder="Year-round" value="{{form.season_start}}"></label>
+        <label class="admin-field"><span>Season ends</span><input type="text" name="season_end" maxlength="5" placeholder="Year-round" value="{{form.season_end}}"></label>
+      </div>
+      <label class="admin-check-row"><input type="checkbox" name="is_active"{{#if form.is_active}} checked{{/if}}> Show it on the website and take reservations</label>
+    </fieldset>
+    <button class="admin-button" type="submit">Save</button>
+  </form>
+</div>

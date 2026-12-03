@@ -1,0 +1,41 @@
+<div class="passes">
+  <p class="passes-back"><a href="/{{mounts.passes}}/{{museum.slug}}">&larr; Pick a different day</a></p>
+  <h1>Reserve: {{museum.name}}</h1>
+
+  <div class="passes-summary">
+    <p>Pick up at the library desk: <strong>{{pickup_long}}</strong></p>
+    {{#if due_long}}<p>Bring it back by: <strong>{{due_long}}</strong></p>{{else}}<p>It's a coupon, so it's yours to keep.</p>{{/if}}
+  </div>
+
+  {{#if errors}}
+  <div class="passes-errors" role="alert">
+    <ul>{{#each errors}}<li>{{this}}</li>{{/each}}</ul>
+  </div>
+  {{/if}}
+
+  <form class="passes-form" method="post" action="/{{mounts.passes}}/{{museum.slug}}/reserve">
+    <input type="hidden" name="pickup_date" value="{{pickup_date}}">
+    <input type="hidden" name="form_stamp" value="{{form_stamp}}">
+    <div class="passes-hp" aria-hidden="true">
+      <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <label class="passes-field">
+      <span>Library card number <small>It's on the back of your card</small></span>
+      <input type="text" name="card" inputmode="numeric" autocomplete="off" required maxlength="40" value="{{form.card}}">
+    </label>
+    <label class="passes-field">
+      <span>Your name</span>
+      <input type="text" name="name" autocomplete="name" required maxlength="100" value="{{form.name}}">
+    </label>
+    <label class="passes-field">
+      <span>Email <small>For your confirmation and reminders</small></span>
+      <input type="email" name="email" autocomplete="email" required maxlength="200" value="{{form.email}}">
+    </label>
+    <label class="passes-field">
+      <span>Phone <small>Optional, in case we need to reach you</small></span>
+      <input type="tel" name="phone" autocomplete="tel" maxlength="40" value="{{form.phone}}">
+    </label>
+    <button class="button" type="submit">Reserve</button>
+    <p class="passes-muted">We use these details only for this reservation, and delete them about a month after your pickup day. We don't keep your full card number.</p>
+  </form>
+</div>

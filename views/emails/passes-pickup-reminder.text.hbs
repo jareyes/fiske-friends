@@ -1,0 +1,16 @@
+See you tomorrow{{#if first_name}}, {{first_name}}{{/if}}
+
+Your {{museum_name}} {{#if is_coupon}}coupon{{else}}pass{{/if}} is waiting at the {{library_name}} desk. Pick it up on {{pickup}}, and bring your library card (the one ending in {{card_last4}}).
+{{#unless is_coupon}}
+
+It's due back on {{due}}.
+{{/unless}}
+
+{{> passes-details-text}}
+
+{{#if cancel_link}}
+Plans changed? Cancel your reservation so someone else can go:
+{{cancel_link}}
+{{/if}}
+
+Questions? Call the {{library_name}} at {{library_phone}}, or stop by at {{library_address}}.

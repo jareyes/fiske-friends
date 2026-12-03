@@ -4,6 +4,7 @@ const config = require("config");
 const {Router} = require("express");
 const Emails = require("../lib/readathon-emails");
 const FormGuard = require("../lib/form-guard");
+const Group = require("../lib/group");
 const Mailer = require("../lib/mailer");
 const middleware = require("../lib/middleware");
 const SignIn = require("../lib/sign-in");
@@ -51,7 +52,7 @@ async function login(req, res, next, sqlite) {
         failed_sign_ins.clear(email);
         await SignIn.start_user_session(req, user);
         console.log({event: "Auth.SIGNED_IN", user_id: user.user_id});
-        return res.redirect(redirect_url);
+        return res.redirect(landing_url(sqlite, user, redirect_url));
     }
     catch(err) {
         if(!(err instanceof User.AuthenticationError)) {
@@ -71,6 +72,15 @@ function logout(req, res, next) {
         }
         return res.redirect("/");
     });
+}
+
+// Where to go after signing in with no particular page in mind: the admin home, or the museum pass desk
+// for library staff who aren't admins (the admin home would turn them away)
+function landing_url(sqlite, user, redirect_url) {
+    if(redirect_url !== DEFAULT_REDIRECT || User.has_permission(sqlite, user.user_id, Group.ADMIN)) {
+        return redirect_url;
+    }
+    return User.has_permission(sqlite, user.user_id, Group.PASSES) ? `/${MOUNTS.passes}/desk` : redirect_url;
 }
 
 // ---------- forgot your password? ----------

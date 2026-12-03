@@ -1,0 +1,6 @@
+<h1 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.2;color:#004d99;">See you tomorrow{{#if first_name}}, {{first_name}}{{/if}}</h1>
+<p style="margin:0 0 14px;">Your {{museum_name}} {{#if is_coupon}}coupon{{else}}pass{{/if}} is waiting at the {{library_name}} desk. Pick it up on <strong>{{pickup}}</strong>, and bring your library card (the one ending in {{card_last4}}).</p>
+{{#unless is_coupon}}<p style="margin:0 0 14px;">It's due back on <strong>{{due}}</strong>.</p>{{/unless}}
+{{> passes-details}}
+{{#if cancel_link}}<p style="margin:0 0 14px;">Plans changed? <a href="{{cancel_link}}" style="color:#004d99;">Cancel your reservation</a> so someone else can go.</p>{{/if}}
+{{> passes-signoff}}

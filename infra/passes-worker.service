@@ -1,0 +1,24 @@
+# systemd service for the museum passes worker (bin/passes-worker.js): marks missed pickups as no-shows,
+# sends pickup and due-date reminders, and deletes old reservations. It loops forever and logs a line every
+# 10 minutes, so `journalctl -u fiske-friends-passes-worker` shows it's alive.
+#
+# Don't install this by hand: infra/deploy.sh fills in the @...@ values and installs it.
+
+[Unit]
+Description=Fiske Friends museum passes worker
+After=network.target
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=@APP_DIR@
+ExecStart=@NODE@ bin/passes-worker.js
+# The same settings as the site (SMTP_*, MAIL_FROM, ...), so reminders send the way the site's emails do
+EnvironmentFile=@ENV_FILE@
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -6,6 +6,7 @@ const events = require("./events");
 const {Router} = require("express");
 const members = require("./members");
 const middleware = require("../lib/middleware");
+const passes = require("./passes");
 const planning = require("./planning");
 const readathon = require("./readathon");
 
@@ -49,6 +50,10 @@ function create(sqlite) {
     router.use(
         `/${MOUNTS.planning}`,
         planning.create(sqlite),
+    );
+    router.use(
+        `/${MOUNTS.passes}`,
+        passes.create(sqlite),
     );
     router.use(
         `/${MOUNTS.readathon}`,

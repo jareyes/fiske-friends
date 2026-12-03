@@ -49,9 +49,14 @@
           {{#if user}}
             <ul class="nav-admin contained">
               <li>Hello, {{user.first_name}}</li>
+              {{#if can.admin}}
               <li><a href="/{{ mounts.planning }}">Admin</a></li>
               <li><a href="/{{ mounts.planning }}/events">Events</a></li>
               <li><a href="/{{ mounts.planning }}/emails">Emails</a></li>
+              {{/if}}
+              {{#if can.passes}}
+              <li><a href="/{{ mounts.passes }}/desk">Passes desk</a></li>
+              {{/if}}
               <li><a href="/{{ mounts.auth }}/logout">Logout</a></li>
             </ul>
           {{/if}}

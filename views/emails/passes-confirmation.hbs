@@ -1,0 +1,19 @@
+<h1 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.2;color:#004d99;">You're set{{#if first_name}}, {{first_name}}{{/if}}!</h1>
+{{#if is_coupon}}
+<p style="margin:0 0 14px;">Pick up your coupon at the {{library_name}} desk on <strong>{{pickup}}</strong>. Bring your library card (the one ending in {{card_last4}}). The coupon is yours to keep: hand it in at the museum.</p>
+{{else}}
+<p style="margin:0 0 14px;">Pick up your pass at the {{library_name}} desk on <strong>{{pickup}}</strong>. Bring your library card (the one ending in {{card_last4}}).</p>
+<p style="margin:0 0 14px;">The pass is due back on <strong>{{due}}</strong>. There are no renewals, and someone may be waiting for it. If we're closed when you bring it back, use the book drop.</p>
+{{/if}}
+{{> passes-details}}
+{{#if cancel_link}}
+<p style="margin:0 0 6px;">Can't make it? Please cancel, so someone else can go.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 22px;">
+  <tr>
+    <td style="background:#004d99;border-radius:6px;">
+      <a href="{{cancel_link}}" style="display:inline-block;padding:11px 20px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:6px;">Cancel my reservation</a>
+    </td>
+  </tr>
+</table>
+{{/if}}
+{{> passes-signoff}}

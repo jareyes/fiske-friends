@@ -1,0 +1,29 @@
+<li class="passes-row{{#if is_overdue}} is-overdue{{/if}}">
+  <div class="passes-row-what">
+    <strong>{{museum_name}}{{#if is_coupon}} <span class="admin-chip">Coupon</span>{{/if}}{{#if is_overdue}} <span class="admin-chip passes-chip-overdue">Overdue</span>{{/if}}</strong>
+    <span>{{#if name}}{{name}}{{else}}<i>No name given</i>{{/if}}{{#if card_last4}} &middot; card ending {{card_last4}}{{/if}}</span>
+    {{#if (eq actions "out")}}
+    <span class="admin-muted">Out since {{pickup_label}} &middot; due {{due_label}}</span>
+    {{else}}
+    <span class="admin-muted">Pickup {{pickup_label}}{{#if due_label}} &middot; due {{due_label}}{{/if}} &middot; {{source_name}}</span>
+    {{/if}}
+    {{#if phone}}<span class="admin-muted">{{phone}}{{#if email}} &middot; {{email}}{{/if}}</span>{{else}}{{#if email}}<span class="admin-muted">{{email}}</span>{{/if}}{{/if}}
+    {{#if staff_note}}<span class="admin-muted">Note: {{staff_note}}</span>{{/if}}
+  </div>
+  <div class="passes-row-actions">
+    {{#if (eq actions "pickup")}}
+    {{> passes-desk-action status="picked_up" label="Picked up"}}
+    {{> passes-desk-action status="cancelled" label="Cancel" quiet=true confirm="Cancel this reservation?"}}
+    {{/if}}
+    {{#if (eq actions "missed")}}
+    {{> passes-desk-action status="picked_up" label="Picked up late"}}
+    {{> passes-desk-action status="no_show" label="No-show" quiet=true}}
+    {{/if}}
+    {{#if (eq actions "out")}}
+    {{> passes-desk-action status="returned" label="Returned"}}
+    {{/if}}
+    {{#if (eq actions "upcoming")}}
+    {{> passes-desk-action status="cancelled" label="Cancel" quiet=true confirm="Cancel this reservation?"}}
+    {{/if}}
+  </div>
+</li>

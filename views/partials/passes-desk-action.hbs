@@ -1,0 +1,4 @@
+<form method="post" action="/{{@root.mounts.passes}}/desk/reservations/{{reservation_id}}"{{#if confirm}} onsubmit="return confirm('{{confirm}}')"{{/if}}>
+  <input type="hidden" name="status" value="{{status}}">
+  <button class="admin-button{{#if quiet}} admin-button-quiet{{/if}}" type="submit">{{label}}</button>
+</form>

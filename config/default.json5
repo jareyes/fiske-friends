@@ -7,6 +7,7 @@
       events: "event",
       members: "members",
       planning: "plan",
+      passes: "passes",
       readathon: "readathon",
     },
     link_salt: "link-salt",
@@ -70,6 +71,36 @@
       user: null,
       pass: null,
     },
+  },
+  // Museum pass reservations at /passes (lib/passes.js). Dates are in app.timezone.
+  passes: {
+    // Days of the week the library is always closed: 0 is Sunday ... 6 is Saturday. Holidays and other
+    // one-off closures are added by desk staff at /passes/desk.
+    closed_weekdays: [0],
+    // A physical pass is due this many days after pickup (moved to the next open day if the library is
+    // closed). No renewals.
+    loan_days: 3,
+    // Days after the due date before the pass can go out again, in case it comes back late
+    gap_days: 1,
+    // How far ahead patrons can reserve
+    max_advance_days: 30,
+    // Reservations and passes out at once per library card
+    max_active_per_card: 1,
+    // A card can reserve the same museum once in this many days
+    repeat_days: 30,
+    // Finished reservations are deleted this many days after pickup; only monthly counts are kept
+    purge_after_days: 30,
+    // What a Fiske library card number looks like, as a regular expression (spaces and dashes are ignored)
+    card_pattern: "^[0-9]{4,14}$",
+    // Secret for hashing card numbers. Set PASSES_CARD_SALT in production, and don't change it later:
+    // the per-card limits stop recognizing earlier reservations.
+    card_salt: "card-salt",
+    // For the emails: where passes are picked up, and who to call
+    library_name: "Fiske Free Library",
+    library_address: "108 Broad Street, Claremont, NH 03743",
+    library_phone: "(603) 542-7017",
+    // The worker (bin/passes-worker.js) sends reminders from this hour on, in app.timezone (24-hour clock)
+    reminder_hour: 9,
   },
   session: {
     secret: null,

@@ -1,0 +1,42 @@
+<div class="admin passes-desk">
+  <div class="admin-head"><h1>Reserve for someone</h1></div>
+  {{> passes-desk-nav}}
+  {{#if message}}<p class="admin-flash" role="status">{{message}}</p>{{/if}}
+  {{#if errors}}
+  <div class="admin-errors" role="alert">
+    <p><strong>Please fix:</strong></p>
+    <ul>{{#each errors}}<li>{{this}}</li>{{/each}}</ul>
+  </div>
+  {{/if}}
+  <p class="admin-help">For someone who calls or stops by. The same rules apply as online, except you can book more than {{rules.max_advance_days}} days ahead, and leave out the email.</p>
+
+  <form class="admin-form" method="post" action="/{{mounts.passes}}/desk/reserve">
+    <fieldset>
+      <legend>The pass</legend>
+      <div class="admin-row">
+        <label class="admin-field">
+          <span>Museum</span>
+          <select name="museum_id" required>
+            <option value="">Pick one</option>
+            {{#each museums}}<option value="{{museum_id}}"{{#if (eq museum_id @root.form.museum_id)}} selected{{/if}}>{{name}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="admin-field"><span>Pickup day</span><input type="date" name="pickup_date" required min="{{today_date}}" value="{{form.pickup_date}}"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>The patron</legend>
+      <div class="admin-row">
+        <label class="admin-field"><span>Library card number</span><input type="text" name="card" inputmode="numeric" required maxlength="40" value="{{form.card}}"></label>
+        <label class="admin-field"><span>Name</span><input type="text" name="name" required maxlength="100" value="{{form.name}}"></label>
+      </div>
+      <div class="admin-row">
+        <label class="admin-field"><span>Email <small>Optional: gets the confirmation and reminders</small></span><input type="email" name="email" maxlength="200" value="{{form.email}}"></label>
+        <label class="admin-field"><span>Phone <small>Optional</small></span><input type="tel" name="phone" maxlength="40" value="{{form.phone}}"></label>
+      </div>
+      <label class="admin-field"><span>Note for staff <small>Optional</small></span><input type="text" name="staff_note" maxlength="300" value="{{form.staff_note}}"></label>
+      <label class="admin-check-row"><input type="checkbox" name="override_limits"{{#if form.override_limits}} checked{{/if}}> Skip the per-card limits (one at a time, same museum once every {{rules.repeat_days}} days)</label>
+    </fieldset>
+    <button class="admin-button" type="submit">Reserve</button>
+  </form>
+</div>
