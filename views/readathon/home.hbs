@@ -2,6 +2,17 @@
   <p class="ra-kicker">Fiske Free Library &middot; {{date_range}}</p>
   <h1 class="ra-title">Resolve to <span>Read</span></h1>
   <p class="ra-lede">A month-long read-a-thon for every age. No rules, just read.</p>
+  {{#if (eq phase "before")}}
+  <div class="ra-countdown">
+    <p class="ra-countdown-label">{{#if countdown.tomorrow}}Reading starts tomorrow!{{else}}Reading starts in{{/if}}</p>
+    <p class="ra-countdown-number">
+      <span class="ra-visually-hidden">{{days_to_go}} {{countdown.unit}}</span>
+      <span class="ra-countdown-tiles" aria-hidden="true">{{#each countdown.digits}}<span class="ra-countdown-tile" style="--i: {{@index}}">{{this}}</span>{{/each}}</span>
+      <span class="ra-countdown-unit" aria-hidden="true">{{countdown.unit}}</span>
+    </p>
+    <p class="ra-countdown-note">{{start_label}} &middot; It's free!</p>
+  </div>
+  {{/if}}
   <div class="ra-hero-actions">
     {{#if signed_in}}
       <a class="ra-btn ra-btn-lamp ra-btn-big" href="{{base}}/me">Go to my reading</a>
@@ -10,7 +21,6 @@
       <a class="ra-link-light" href="{{base}}/sign-in">Already joined? Sign in</a>
     {{/if}}
   </div>
-  {{#if (eq phase "before")}}<p class="ra-countdown">Starts in <strong>{{days_to_go}} days</strong>. It's free!</p>{{/if}}
   {{> readathon-hero-art}}
 </section>
 

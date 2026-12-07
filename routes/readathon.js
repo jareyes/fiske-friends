@@ -123,6 +123,11 @@ function home(req, res, sqlite) {
         purpose: content.FUNDRAISING_PURPOSE,
         phase,
         days_to_go: Readathon.days_between(today, SETTINGS.starts),
+        // The countdown's number, a tile per digit like a flip clock
+        countdown: (() => {
+            const days = Readathon.days_between(today, SETTINGS.starts);
+            return {digits: String(days).split(""), unit: days === 1 ? "day" : "days", tomorrow: days === 1};
+        })(),
         signed_in: household_id(req) !== null,
         get_ready: phase === "before" ? get_ready_home(sqlite, household_id(req)) : null,
         start_label: Readathon.long_day(SETTINGS.starts),
