@@ -153,28 +153,6 @@
   {{/if}}
 </section>
 
-<section class="ra-card ra-prizes-card" aria-labelledby="prizes-title">
-  <h2 id="prizes-title" class="ra-h2">My prizes</h2>
-  <ul class="ra-prizes">
-    <li class="{{#if prizes.pin.earned}}is-earned{{/if}}">
-      <b>Enamel pin</b>
-      <span>{{#if prizes.pin.picked_up}}Picked up. Enjoy!{{else}}{{#if prizes.pin.earned}}You earned it! Pick it up at the library desk.{{else}}Get any bingo on <a href="{{reader_url}}/bingo">your bingo card</a>.{{/if}}{{/if}}</span>
-    </li>
-    <li class="{{#if prizes.tote.earned}}is-earned{{/if}}">
-      <b>Tote bag</b>
-      <span>{{#if prizes.tote.picked_up}}Picked up. Enjoy!{{else}}{{#if prizes.tote.earned}}You earned it! Pick it up at the library desk.{{else}}Fill your whole bingo card.{{/if}}{{/if}}</span>
-    </li>
-    <li class="{{#if raffle.count}}is-earned{{/if}}">
-      <b>Grand prize raffle{{#if raffle.count}}: {{raffle.count}} {{#if raffle.plural}}entries{{else}}entry{{/if}}{{/if}}</b>
-      {{#if raffle.count}}
-      <span>{{#each raffle.reasons}}{{this}}{{#unless @last}} &middot; {{/unless}}{{/each}}</span>
-      {{else}}
-      <span>Reach your goal for an entry, plus one more for each team you're on that reaches its goal.</span>
-      {{/if}}
-    </li>
-  </ul>
-</section>
-
 <section class="ra-card ra-reading-list" aria-labelledby="reading-list-title">
   <h2 id="reading-list-title" class="ra-h2"><span aria-hidden="true">&#9733;</span> My reading list</h2>
   {{#if reading_list.books}}
@@ -199,3 +177,25 @@
     <button class="ra-btn ra-btn-ghost" type="submit">Save goal</button>
   </form>
 </details>
+
+<section class="ra-card ra-prizes-card" aria-labelledby="prizes-title">
+  <h2 id="prizes-title" class="ra-h2">My prizes</h2>
+  <ul class="ra-prizes">
+    <li class="{{#if prizes.pin.earned}}is-earned{{/if}}">
+      <b>Enamel pin</b>
+      <span>{{#if prizes.pin.picked_up}}Picked up. Enjoy!{{else}}{{#if prizes.pin.earned}}You earned it! Pick it up at the library desk.{{else}}Get any bingo on <a href="{{reader_url}}/bingo">your bingo card</a>.{{/if}}{{/if}}</span>
+    </li>
+    <li class="{{#if prizes.tote.earned}}is-earned{{/if}}">
+      <b>Tote bag</b>
+      <span>{{#if prizes.tote.picked_up}}Picked up. Enjoy!{{else}}{{#if prizes.tote.earned}}You earned it! Pick it up at the library desk.{{else}}Fill your whole bingo card.{{/if}}{{/if}}</span>
+    </li>
+    <li class="{{#if raffle.count}}is-earned{{/if}}">
+      <b>Grand prize raffle{{#if raffle.count}}: {{raffle.count}} {{#if raffle.plural}}entries{{else}}entry{{/if}}{{/if}}</b>
+      {{#if raffle.count}}
+      <span>{{#each raffle.reasons}}{{this}}{{#unless @last}} &middot; {{/unless}}{{/each}}</span>
+      {{else}}
+      <span>Reach your goal for an entry, plus one more for each team you're on that reaches its goal.</span>
+      {{/if}}
+    </li>
+  </ul>
+</section>
