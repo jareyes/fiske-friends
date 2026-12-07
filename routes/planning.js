@@ -271,9 +271,9 @@ function list_emails(req, res, next, sqlite) {
     }
 }
 
-async function preview_email(req, res, next) {
+async function preview_email(req, res, next, sqlite) {
     try {
-        const found = await Emails.preview(req.params.id, req.query.variant);
+        const found = await Emails.preview(req.params.id, req.query.variant, sqlite);
         if(found === null) {
             return res.redirect(`/${MOUNTS.planning}/emails`);
         }
@@ -293,9 +293,9 @@ async function preview_email(req, res, next) {
     }
 }
 
-async function preview_email_html(req, res, next) {
+async function preview_email_html(req, res, next, sqlite) {
     try {
-        const found = await Emails.preview(req.params.id, req.query.variant);
+        const found = await Emails.preview(req.params.id, req.query.variant, sqlite);
         if(found === null) {
             return res.sendStatus(404);
         }
@@ -308,7 +308,7 @@ async function preview_email_html(req, res, next) {
 
 async function send_test_email(req, res, next, sqlite) {
     try {
-        const found = await Emails.preview(req.params.id, req.body.variant);
+        const found = await Emails.preview(req.params.id, req.body.variant, sqlite);
         const back = `/${MOUNTS.planning}/emails/preview/${encodeURIComponent(req.params.id)}?variant=${encodeURIComponent(found?.variant.id ?? "")}`;
         if(found === null) {
             return res.redirect(`/${MOUNTS.planning}/emails`);
@@ -420,8 +420,8 @@ function create(sqlite) {
     router.post("/events/save", middleware.supply(save_event, sqlite));
     router.get("/emails", middleware.supply(list_emails, sqlite));
     router.post("/emails/check", check_email_connection);
-    router.get("/emails/preview/:id", preview_email);
-    router.get("/emails/preview/:id/html", preview_email_html);
+    router.get("/emails/preview/:id", middleware.supply(preview_email, sqlite));
+    router.get("/emails/preview/:id/html", middleware.supply(preview_email_html, sqlite));
     router.post("/emails/test/:id", middleware.supply(send_test_email, sqlite));
     router.get("/emails/sent/:email_id", middleware.supply(show_sent_email, sqlite));
     router.get("/emails/sent/:email_id/html", middleware.supply(sent_email_html, sqlite));

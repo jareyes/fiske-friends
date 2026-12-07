@@ -55,6 +55,21 @@ suite("lib/readathon-emails.js", () => {
         assert.match(before.html, />10 hours<\/td>/);
     });
 
+    test("the welcome preview shows the real next event, or no events box when there isn't one", async () => {
+        const empty = new DatabaseSync(":memory:");
+        const dirpath = path.join(__dirname, "..", "migrations");
+        for(const file of fs.readdirSync(dirpath).filter(f => f.endsWith(".sql")).sort()) {
+            empty.exec(fs.readFileSync(path.join(dirpath, file), "utf8"));
+        }
+        const none = await Emails.preview("welcome", "before", empty);
+        assert.ok(!none.message.html.includes("Mark your calendar"), "no events, no box");
+        assert.match(none.note, /no upcoming read-a-thon events/);
+        // "During January" looks from the first day of the read-a-thon, so it finds the seeded events
+        const seeded = await Emails.preview("welcome", "during", database());
+        assert.match(seeded.message.html, /Coming up/);
+        assert.match(seeded.note, /^The events box shows /);
+    });
+
     test("every preview renders", async () => {
         for(const item of Emails.preview_list()) {
             for(const variant of item.variants) {

@@ -4,6 +4,7 @@
     <h1>{{preview.name}}</h1>
   </div>
   <p class="admin-help"><strong>When it's sent:</strong> {{preview.when}} This preview uses sample names and links.</p>
+  {{#if note}}<p class="admin-help"><strong>Events:</strong> {{note}}</p>{{/if}}
 
   {{#if flash}}<p class="admin-flash" role="status">{{flash}}</p>{{/if}}
 
