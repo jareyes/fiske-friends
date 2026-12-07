@@ -832,7 +832,9 @@
 .ra-checklist .is-done b {
     color: var(--ra-lamp);
 }
+/* "a." so it beats the site's link color (.theme-readathon a), which the time and place inherited */
 a.ra-get-ready-event {
+    color: #e8ebff;
     text-decoration: none;
 }
 a.ra-get-ready-event:hover b,
