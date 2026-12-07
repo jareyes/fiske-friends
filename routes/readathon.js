@@ -138,7 +138,7 @@ function home(req, res, sqlite) {
 
 const BLANK_JOIN_FORM = {goal: String(content.DEFAULT_GOAL_MINUTES), city: SETTINGS.default_city, state: SETTINGS.default_state};
 
-function show_join(req, res, rows = [{name: "", age_group: "adult", birth_year: ""}], form = BLANK_JOIN_FORM, errors = [], sqlite = null) {
+function show_join(req, res, rows = [{name: "", last_name: "", age_group: "adult", birth_year: ""}], form = BLANK_JOIN_FORM, errors = [], sqlite = null) {
     const team_code = Readathon.clean(req.body?.team ?? req.query.team, 16);
     const team = sqlite && team_code ? Teams.get_by_code(sqlite, team_code) : null;
     page(res, "join", {
@@ -167,7 +167,8 @@ function join(req, res, sqlite) {
     };
     // Without JavaScript, "Add another reader" submits the form and comes back with one more row
     if(req.body.add_reader !== undefined) {
-        return show_join(req, res, [...rows, {name: "", age_group: "kid", birth_year: ""}].slice(0, Readathon.MAX_READERS), form, [], sqlite);
+        // (starting with the first reader's last name, which most homes share)
+        return show_join(req, res, [...rows, {name: "", last_name: rows[0]?.last_name ?? "", age_group: "kid", birth_year: ""}].slice(0, Readathon.MAX_READERS), form, [], sqlite);
     }
     const guard = FormGuard.check(req.body);
     if(guard === "honeypot") {
@@ -300,7 +301,7 @@ function edit_household_reader(req, res, sqlite) {
     if(reader === null) {
         return res.redirect(`${BASE}/household`);
     }
-    show_reader_form(req, res, sqlite, {name: reader.name, age_group: reader.age_group, birth_year: reader.birth_year ? String(reader.birth_year) : ""}, [], reader);
+    show_reader_form(req, res, sqlite, {name: reader.name, last_name: reader.last_name ?? "", age_group: reader.age_group, birth_year: reader.birth_year ? String(reader.birth_year) : ""}, [], reader);
 }
 
 function save_household_reader(req, res, sqlite) {
@@ -679,9 +680,9 @@ function profile(req, res, sqlite) {
     // Their page says "you"; a teammate's says it about them
     const progress_note = {reached: "Goal reached!", on_track: "Right on track.", keep_going: "Still plenty of time.", over: null}[progress.status];
     page(res, "profile", {
-        title: reader.name,
+        title: Readathon.display_name(reader),
         nav: "teams",
-        reader: {name: reader.name, color: reader.color, initial: reader.name.charAt(0).toUpperCase()},
+        reader: {name: reader.name, display_name: Readathon.display_name(reader), color: reader.color, initial: reader.name.charAt(0).toUpperCase()},
         is_mine: reader.household_id === household_id(req),
         my_books_url: `${BASE}/r/${reader.reader_id}/reading-log#books`,
         teams: teams.map(team => ({name: team.name, url: `${BASE}/teams/${team.code}`})),
@@ -1342,7 +1343,7 @@ function desk(req, res, sqlite, message = null) {
                 Readathon.list_marks(sqlite, reader.reader_id),
                 Readathon.auto_squares(sqlite, reader, reader_stats),
             );
-            return {...reader, total: reader_stats.total, prizes: Prizes.bingo_prizes(board, Prizes.list_pickups(sqlite, reader.reader_id))};
+            return {...reader, full_name: Readathon.full_name(reader), total: reader_stats.total, prizes: Prizes.bingo_prizes(board, Prizes.list_pickups(sqlite, reader.reader_id))};
         }),
         days: Readathon.loggable_days(today).slice(0, 14).map(day => ({day, label: Readathon.label_day(day, today)})),
         ages: content.AGE_GROUPS,
@@ -1369,7 +1370,7 @@ function desk_add_minutes(req, res, sqlite) {
     }
     Readathon.add_entry(sqlite, reader.reader_id, entry);
     Prizes.update_awards(sqlite, reader.reader_id);
-    desk_back(req, res, `Added ${entry.minutes} minutes for ${reader.name}.`, query);
+    desk_back(req, res, `Added ${entry.minutes} minutes for ${Readathon.full_name(reader)}.`, query);
 }
 
 // Record (or undo) a pin or tote bag handed over at the desk
@@ -1383,11 +1384,13 @@ function desk_pickup(req, res, sqlite) {
     const picked_up = req.body.picked_up === "1";
     Prizes.set_pickup(sqlite, reader.reader_id, prize, picked_up);
     const name = prize === "pin" ? "enamel pin" : "tote bag";
-    desk_back(req, res, picked_up ? `Marked ${reader.name}'s ${name} as picked up.` : `Undid ${reader.name}'s ${name} pickup.`, query);
+    const who = Readathon.full_name(reader);
+    desk_back(req, res, picked_up ? `Marked ${who}'s ${name} as picked up.` : `Undid ${who}'s ${name} pickup.`, query);
 }
 
 function desk_add_reader(req, res, sqlite) {
     const name = Readathon.clean(req.body.name, 40);
+    const last_name = Readathon.clean(req.body.last_name, 40);
     const email = Readathon.clean(req.body.email, 200).toLowerCase();
     if(name === "") {
         return desk_back(req, res, "Enter the reader's first name.");
@@ -1408,12 +1411,13 @@ function desk_add_reader(req, res, sqlite) {
         state: Readathon.parse_state(req.body.state),
         source: "desk",
         goal_minutes: content.DEFAULT_GOAL_MINUTES,
-        readers: [{name, age_group, birth_year}],
+        readers: [{name, last_name, age_group, birth_year}],
     });
     if(email) {
         Mailer.deliver(sqlite, () => Emails.welcome_for(sqlite, Readathon.get_household(sqlite, household_id)));
     }
-    desk_back(req, res, `Signed up ${name}. Give them a paper kit!${email ? ` We emailed ${email} a welcome.` : ""}`, name);
+    const full = Readathon.full_name({name, last_name});
+    desk_back(req, res, `Signed up ${full}. Give them a paper kit!${email ? ` We emailed ${email} a welcome.` : ""}`, full);
 }
 
 // ---------- the desk's Book lists tab: the lists and the books on them ----------

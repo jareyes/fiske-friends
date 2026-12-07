@@ -34,8 +34,8 @@ suite("lib/readathon.js parse_join", () => {
     test("accepts a family with birth years, a goal, an email and a town", () => {
         const {errors, household} = Readathon.parse_join({
             readers: [
-                {name: " Josh ", age_group: "adult", birth_year: "1980"},
-                {name: "Maya", age_group: "kid", birth_year: " 2017 "},
+                {name: " Josh ", last_name: " Reyes ", age_group: "adult", birth_year: "1980"},
+                {name: "Maya", last_name: "Reyes", age_group: "kid", birth_year: " 2017 "},
                 {name: "", age_group: "kid", birth_year: ""},
             ],
             goal: "300",
@@ -44,7 +44,7 @@ suite("lib/readathon.js parse_join", () => {
             state: "nh",
         }, today);
         assert.deepStrictEqual(errors, []);
-        assert.deepStrictEqual(household.readers.map(r => [r.name, r.birth_year]), [["Josh", 1980], ["Maya", 2017]]);
+        assert.deepStrictEqual(household.readers.map(r => [r.name, r.last_name, r.birth_year]), [["Josh", "Reyes", 1980], ["Maya", "Reyes", 2017]]);
         assert.strictEqual(household.email, "josh@example.com");
         assert.strictEqual(household.goal_minutes, 300);
         assert.strictEqual(household.city, "West Claremont");
@@ -59,11 +59,11 @@ suite("lib/readathon.js parse_join", () => {
     test("needs a believable birth year for each reader, by name", () => {
         const {errors} = Readathon.parse_join({
             readers: [
-                {name: "Josh", birth_year: ""},
-                {name: "Maya", birth_year: "17"},
-                {name: "Ava", birth_year: "2027"},
-                {name: "Old", birth_year: "1899"},
-                {name: "Ok", birth_year: "2026"},
+                {name: "Josh", last_name: "R", birth_year: ""},
+                {name: "Maya", last_name: "R", birth_year: "17"},
+                {name: "Ava", last_name: "R", birth_year: "2027"},
+                {name: "Old", last_name: "R", birth_year: "1899"},
+                {name: "Ok", last_name: "R", birth_year: "2026"},
             ],
             goal: "300",
             email: "a@b.co",
@@ -79,11 +79,22 @@ suite("lib/readathon.js parse_join", () => {
 
     test("keeps what was typed so the form can be shown again", () => {
         const {rows} = Readathon.parse_join({readers: [{name: "Maya", age_group: "kid", birth_year: "20l7"}], ...place}, today);
-        assert.deepStrictEqual(rows, [{name: "Maya", age_group: "kid", birth_year: "20l7"}]);
+        assert.deepStrictEqual(rows, [{name: "Maya", last_name: "", age_group: "kid", birth_year: "20l7"}]);
+    });
+
+    test("needs each reader's last name, by name", () => {
+        const {errors} = Readathon.parse_join({readers: [{name: "Maya", last_name: " ", birth_year: "2017"}], goal: "300", email: "a@b.co", ...place}, today);
+        assert.deepStrictEqual(errors, ["Add Maya's last name."]);
+    });
+
+    test("teammates see a last initial; the desk sees the whole name", () => {
+        assert.strictEqual(Readathon.display_name({name: "Katie", last_name: "rowe"}), "Katie R.");
+        assert.strictEqual(Readathon.display_name({name: "Walt", last_name: null}), "Walt");
+        assert.strictEqual(Readathon.full_name({name: "Katie", last_name: "Rowe"}), "Katie Rowe");
     });
 
     test("treats an unknown age as a grown-up and caps at six readers", () => {
-        const readers = Array.from({length: 8}, (_, i) => ({name: `R${i}`, age_group: "wizard", birth_year: "1990"}));
+        const readers = Array.from({length: 8}, (_, i) => ({name: `R${i}`, last_name: "X", age_group: "wizard", birth_year: "1990"}));
         const {household} = Readathon.parse_join({readers, goal: "120", email: "a@b.co", ...place}, today);
         assert.strictEqual(household.readers.length, 6);
         assert.strictEqual(household.readers[0].age_group, "adult");

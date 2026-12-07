@@ -12,7 +12,7 @@
     <li>
       <a class="ra-household-reader" href="{{@root.base}}/household/readers/{{reader_id}}" aria-label="Change {{name}}">
         <span class="ra-avatar a{{color}}" aria-hidden="true">{{initial}}</span>
-        <span class="ra-log-what"><b>{{name}}</b><span class="ra-log-title">{{age_name}}{{#if birth_year}} &middot; born {{birth_year}}{{/if}}</span></span>
+        <span class="ra-log-what"><b>{{name}}{{#if last_name}} {{last_name}}{{/if}}</b><span class="ra-log-title">{{age_name}}{{#if birth_year}} &middot; born {{birth_year}}{{/if}}</span></span>
         <span class="ra-log-edit" aria-hidden="true">Edit</span>
       </a>
     </li>

@@ -15,7 +15,7 @@
 
   <fieldset class="ra-step">
     <legend><span class="ra-step-number">1</span> Who's reading?</legend>
-    <p class="ra-help">Add everyone in your home who wants to join. Kids only need a first name and the year they were born.</p>
+    <p class="ra-help">Add everyone in your home who wants to join. Kids only need a name and the year they were born.</p>
     <div class="ra-readers" data-readers>
       {{#each rows}}
       <div class="ra-reader-row" data-reader-row>
@@ -23,6 +23,10 @@
           <label class="ra-field">
             <span>Reader {{number}} first name</span>
             <input name="readers[{{i}}][name]" type="text" maxlength="40" autocomplete="off" value="{{name}}" placeholder="{{#if (eq i 0)}}e.g. Renee{{else}}e.g. Katie{{/if}}">
+          </label>
+          <label class="ra-field">
+            <span>Last name</span>
+            <input name="readers[{{i}}][last_name]" type="text" maxlength="40" autocomplete="off" value="{{last_name}}" placeholder="e.g. Martin" data-last-name>
           </label>
           <label class="ra-field">
             <span>Birth year</span>
@@ -86,6 +90,10 @@
       <label class="ra-field">
         <span>Reader __N__ first name</span>
         <input name="readers[__I__][name]" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Katie">
+      </label>
+      <label class="ra-field">
+        <span>Last name</span>
+        <input name="readers[__I__][last_name]" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Martin" data-last-name>
       </label>
       <label class="ra-field">
         <span>Birth year</span>

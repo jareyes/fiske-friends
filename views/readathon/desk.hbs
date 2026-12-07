@@ -7,7 +7,7 @@
   <h2 class="ra-h2">Find a reader: paper logs and prizes</h2>
   <form class="ra-search" action="{{base}}/desk" method="get" role="search">
     <label class="ra-visually-hidden" for="desk-q">Find a reader</label>
-    <input id="desk-q" name="q" type="search" value="{{query}}" placeholder="Reader's first name or email">
+    <input id="desk-q" name="q" type="search" value="{{query}}" placeholder="Reader's name or email">
     <button class="ra-btn ra-btn-ghost" type="submit">Find</button>
   </form>
   {{#if query}}
@@ -15,7 +15,7 @@
   <ul class="ra-desk-results">
     {{#each results}}
     <li>
-      <div><strong>{{name}}</strong> <span class="ra-muted">{{#if email}}{{email}}{{else}}paper only{{/if}} &middot; {{total}} min</span></div>
+      <div><strong>{{full_name}}</strong> <span class="ra-muted">{{#if email}}{{email}}{{else}}paper only{{/if}} &middot; {{total}} min</span></div>
       <div class="ra-desk-prizes">
         {{#with prizes.pin}}
         <form action="{{@root.base}}/desk/pickups" method="post">
@@ -54,6 +54,7 @@
   <h2 class="ra-h2">Sign up a paper reader</h2>
   <form class="ra-desk-new" action="{{base}}/desk/readers" method="post">
     <label class="ra-field"><span>First name</span><input name="name" type="text" maxlength="40" required></label>
+    <label class="ra-field"><span>Last name</span><input name="last_name" type="text" maxlength="40"></label>
     <label class="ra-field"><span>Email <small>(optional)</small></span><input name="email" type="email"></label>
     <label class="ra-field"><span>Birth year <small>(optional)</small></span><input name="birth_year" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 1958"></label>
     <div class="ra-place">

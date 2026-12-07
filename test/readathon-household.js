@@ -20,15 +20,16 @@ suite("managing a household after joining", () => {
         {name: "Josh", age_group: "adult", birth_year: 1980},
     ]});
 
-    test("parse_reader checks the name and birth year, and picks a goal", () => {
+    test("parse_reader checks the names and birth year, and picks a goal", () => {
         assert.deepStrictEqual(Readathon.parse_reader({name: "", birth_year: "17"}, "2026-11-16").errors, [
             "Enter the reader's first name.",
+            "Enter the reader's last name.",
             "Add the year they were born, like 2017.",
         ]);
-        const {errors, reader} = Readathon.parse_reader({name: " Maya ", birth_year: "2017", age_group: "kid", goal: "120"}, "2026-11-16");
+        const {errors, reader} = Readathon.parse_reader({name: " Maya ", last_name: " Reyes ", birth_year: "2017", age_group: "kid", goal: "120"}, "2026-11-16");
         assert.deepStrictEqual(errors, []);
-        assert.deepStrictEqual(reader, {name: "Maya", age_group: "kid", birth_year: 2017, goal_minutes: 120});
-        assert.strictEqual(Readathon.parse_reader({name: "A", birth_year: "2000", goal: "7"}).reader.goal_minutes, 300, "unknown goals get the default");
+        assert.deepStrictEqual(reader, {name: "Maya", last_name: "Reyes", age_group: "kid", birth_year: 2017, goal_minutes: 120});
+        assert.strictEqual(Readathon.parse_reader({name: "A", last_name: "B", birth_year: "2000", goal: "7"}).reader.goal_minutes, 300, "unknown goals get the default");
     });
 
     test("adding a reader gives them the next color", () => {

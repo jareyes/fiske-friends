@@ -1,7 +1,7 @@
 <header class="ra-hello ra-profile-head">
   <span class="ra-avatar a{{reader.color}}" aria-hidden="true">{{reader.initial}}</span>
   <div>
-    <h1 class="ra-h1">{{reader.name}}</h1>
+    <h1 class="ra-h1">{{reader.display_name}}</h1>
     {{#if teams}}<p class="ra-hello-links">On {{#each teams}}<a class="ra-small-link" href="{{url}}">{{name}}</a>{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
   </div>
 </header>

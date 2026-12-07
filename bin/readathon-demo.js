@@ -163,8 +163,8 @@ async function seed(sqlite) {
         wants_updates: 1,
         goal_minutes: 600,
         readers: [
-            {name: "Renee", age_group: "adult", birth_year: 1984, goal_minutes: 600},
-            {name: "Katie", age_group: "kid", birth_year: 2018, goal_minutes: 300},
+            {name: "Renee", last_name: "Martin", age_group: "adult", birth_year: 1984, goal_minutes: 600},
+            {name: "Katie", last_name: "Martin", age_group: "kid", birth_year: 2018, goal_minutes: 300},
         ],
     });
     const [renee, katie] = Readathon.list_readers(sqlite, household_id);
@@ -187,6 +187,8 @@ async function seed(sqlite) {
         "Milo", "Nora", "Otis", "Pia", "Quinn", "Rosa", "Sam", "Tess", "Uma", "Vic", "Wes", "Zoe"];
     const towns = [["Claremont", "NH"], ["Claremont", "NH"], ["Claremont", "NH"], ["Newport", "NH"], ["Charlestown", "NH"], ["Windsor", "VT"]];
     const birth_years = {kid: 2017, teen: 2011, adult: 1975};
+    const last_names = ["Ayer", "Bishop", "Cruz", "Dube", "Ellis", "Fortin", "Gagne", "Hale", "Ingalls", "Jordan", "Kelley", "Lavoie",
+        "Moran", "Nolan", "Ouellette", "Pike", "Quimby", "Roy", "Stone", "Tracy", "Underhill", "Vance", "Whitney", "Young"];
     const random = random_generator(42);
     names.forEach((name, n) => {
         const age_group = ["kid", "teen", "adult"][n % 3];
@@ -196,7 +198,7 @@ async function seed(sqlite) {
             city,
             state,
             goal_minutes: 300,
-            readers: [{name, age_group, birth_year: birth_years[age_group] - (n % 4)}],
+            readers: [{name, last_name: last_names[(n * 5 + 3) % last_names.length], age_group, birth_year: birth_years[age_group] - (n % 4)}],
         });
         const [reader] = Readathon.list_readers(sqlite, id);
         days.forEach(day => {
@@ -205,9 +207,20 @@ async function seed(sqlite) {
             }
         });
     });
-    // Paper readers entered at the desk
-    for(const name of ["Bea", "Walt"]) {
-        const id = Readathon.create_household(sqlite, {email: null, source: "desk", readers: [{name, age_group: "adult"}]});
+    // A second Katie in Katie Martin's class, so the team shows "Katie M." and "Katie R."
+    {
+        const id = Readathon.create_household(sqlite, {email: "rowe@example.org", city: "Claremont", state: "NH", goal_minutes: 300,
+            readers: [{name: "Katie", last_name: "Rowe", age_group: "kid", birth_year: 2017}]});
+        const [reader] = Readathon.list_readers(sqlite, id);
+        days.forEach(day => {
+            if(random() < 0.6) {
+                Readathon.add_entry(sqlite, reader.reader_id, {day, minutes: 10 + Math.round(random() * 30)});
+            }
+        });
+    }
+    // Paper readers entered at the desk (Walt's form left the last name blank)
+    for(const [name, last_name] of [["Bea", "Lacasse"], ["Walt", null]]) {
+        const id = Readathon.create_household(sqlite, {email: null, source: "desk", readers: [{name, last_name, age_group: "adult"}]});
         const [reader] = Readathon.list_readers(sqlite, id);
         days.slice(0, 7).forEach(day => Readathon.add_entry(sqlite, reader.reader_id, {day, minutes: 30, source: "desk"}));
     }
@@ -227,11 +240,16 @@ async function seed(sqlite) {
     }
 
     // Teams: the demo family is split across two, like a real family might be
-    const by_name = name => sqlite.prepare("SELECT reader_id FROM readathon_readers WHERE name = :name").get({name}).reader_id;
+    // "Katie" alone is Katie Martin; "Katie Rowe" names the other one
+    const by_name = full => {
+        const [name, last_name = null] = full.split(" ");
+        return sqlite.prepare("SELECT reader_id FROM readathon_readers WHERE name = :name AND (:last_name IS NULL OR last_name = :last_name) ORDER BY reader_id")
+            .get({name, last_name}).reader_id;
+    };
     // Readers can be on more than one team: Renee reads with the committee and the Night Owls
     const team = (name, is_open, names) => Teams.create_team(sqlite, {name, is_open}, names.map(by_name));
     team("Fiske Friends Committee", 0, ["Renee", "Ava", "Ben", "Carmen", "Rosa"]);
-    team("Ms. Rivera's 4th Grade", 0, ["Katie", "Dot", "Eli", "Fern", "Gus", "Sam", "Zoe"]);
+    team("Ms. Rivera's 4th Grade", 0, ["Katie", "Katie Rowe", "Dot", "Eli", "Fern", "Gus", "Sam", "Zoe"]);
     team("Stevens High Book Club", 0, ["Kai", "Lena", "Milo", "Nora"]);
     team("The Night Owls", 1, ["Hana", "Ike", "June", "Renee"]);
     team("Red River Diner Regulars", 1, ["Otis", "Pia", "Bea", "Walt"]);

@@ -1162,8 +1162,12 @@ a.ra-get-ready-event:focus-visible b {
 .ra-reader-row .ra-choices {
     margin-bottom: 0.25rem;
 }
-/* First name beside birth year; town beside state */
-.ra-reader-fields,
+/* First name beside last name (birth year under them); town beside state */
+.ra-reader-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 0.75rem;
+}
 .ra-place {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

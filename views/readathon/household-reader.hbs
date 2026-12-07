@@ -1,7 +1,7 @@
 <header class="ra-page-head">
   <a class="ra-small-link" href="{{base}}/household">&larr; My household</a>
   <h1 class="ra-h1">{{#if reader}}Change {{reader.name}}{{else}}Add a reader{{/if}}</h1>
-  {{#unless reader}}<p class="ra-lede-dark">Someone new joining in? Kids only need a first name and the year they were born.</p>{{/unless}}
+  {{#unless reader}}<p class="ra-lede-dark">Someone new joining in? Kids only need a name and the year they were born.</p>{{/unless}}
 </header>
 
 <form class="ra-form" action="{{base}}/household/readers/{{#if reader}}{{reader.reader_id}}{{else}}new{{/if}}" method="post" novalidate>
@@ -20,6 +20,10 @@
       <label class="ra-field">
         <span>First name</span>
         <input name="name" type="text" maxlength="40" autocomplete="off" required value="{{form.name}}">
+      </label>
+      <label class="ra-field">
+        <span>Last name</span>
+        <input name="last_name" type="text" maxlength="40" autocomplete="off" required value="{{form.last_name}}">
       </label>
       <label class="ra-field">
         <span>Birth year</span>

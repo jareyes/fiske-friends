@@ -39,7 +39,7 @@
     {{#each team.members}}
     <li{{#if is_mine}} class="is-mine"{{/if}}>
       <span class="ra-avatar a{{color}}" aria-hidden="true">{{initial}}</span>
-      <span class="ra-member-name">{{#if profile_url}}<a href="{{profile_url}}"><b>{{name}}</b></a>{{else}}<b>{{name}}</b>{{/if}}{{#if read_today}}<small class="ra-read-today">read today</small>{{/if}}{{#if streak_label}}<small class="ra-streak-tag"><span aria-hidden="true">&#128293;</span> {{streak}}<span class="ra-visually-hidden"> {{streak_label}}</span></small>{{/if}}</span>
+      <span class="ra-member-name">{{#if profile_url}}<a href="{{profile_url}}"><b>{{display_name}}</b></a>{{else}}<b>{{display_name}}</b>{{/if}}{{#if read_today}}<small class="ra-read-today">read today</small>{{/if}}{{#if streak_label}}<small class="ra-streak-tag"><span aria-hidden="true">&#128293;</span> {{streak}}<span class="ra-visually-hidden"> {{streak_label}}</span></small>{{/if}}</span>
       <span class="ra-member-bar" aria-hidden="true"><span style="width: {{share}}%"></span></span>
       <span class="ra-member-min">{{minutes}} min</span>
       {{#if week}}

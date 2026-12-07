@@ -34,6 +34,12 @@
                 .replaceAll("__N__", String(count + 1));
             list.insertAdjacentHTML("beforeend", html);
             const rows = list.querySelectorAll("[data-reader-row]");
+            // Most homes share a last name: start the new reader with the first reader's
+            const first_last = rows[0].querySelector("[data-last-name]")?.value ?? "";
+            const new_last = rows[rows.length - 1].querySelector("[data-last-name]");
+            if(new_last && first_last) {
+                new_last.value = first_last;
+            }
             rows[rows.length - 1].querySelector("input[type=text]").focus();
             if(count + 1 >= MAX) {
                 button.hidden = true;
