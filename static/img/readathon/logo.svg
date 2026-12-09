@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42">
-  <!-- Resolve to Read: an open book with a ribbon, on a snowy winter night.
-       Adapted from the jareyes/retro logo in the winter colors: night, lamplight, snow and mitten red. -->
+  <!-- Resolve to Read: an open book with a ribbon, on a snowy winter night. -->
   <circle cx="21" cy="21" r="20" fill="#1f2559"/>
   <circle cx="21" cy="21" r="19.25" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5"/>
   <g fill="#ffffff" fill-opacity="0.85">

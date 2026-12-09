@@ -1266,7 +1266,8 @@ function event_page(req, res, sqlite) {
         event: view,
         ics_url: `${BASE}/events/${view.slug}.ics`,
         og: {
-            title: `${view.title}: ${view.long_day} at the Fiske Free Library`,
+            // Events can be away from the library now: name the library only when it's there
+            title: `${view.title}: ${view.long_day}${view.at_library ? " at the Fiske Free Library" : (view.location ? ` at ${view.location}` : "")}`,
             description: view.summary || `Part of the Fiske Free Library read-a-thon, ${DATE_RANGE_LABEL}.`,
             url: `${SITE_URL}${BASE}/events/${view.slug}`,
         },
