@@ -1,11 +1,4 @@
 <h1 class="home-hero">Great Libraries Deserve Great Friends</h1>
-{{#if show_zombie_promo}}
-<a class="promo-banner" href="/{{mounts.events}}/adopt-a-zombie">
-  <img src="/img/adopt-a-zombie/og.jpg" width="1200" height="630"
-       alt="Adopt a Zombie: sponsor a Thrill the World dancer and help the Fiske Free Library. Saturday, October 24, 6 PM at the Fiske Free Library, Claremont NH.">
-  <span class="promo-banner-cta">Adopt a zombie for the library &rarr;</span>
-</a>
-{{/if}}
 <p>
   We are the friends of the <a href="https://www.claremontnh.com/fiske-free-library-landing-page" target="_blank">Fiske Free Library</a> in Claremont, New Hampshire.
 </p>
@@ -15,9 +8,36 @@
 </p>
 <p>
   <!--It is free to <a href="#join">join</a> as a member.--> We hope to see you at our next
-  meeting <em>Wednesday, March 4</em> at <em>5:15 PM</em> at the Library.
+  meeting <em>Wednesday, January 6</em> at <em>5:15 PM</em> at the Library.
 </p>
+
 <h2 id="events">Upcoming Events</h2>
+{{#if readathon}}
+<section class="rtr-promo" aria-labelledby="rtr-title">
+  <div class="rtr-promo-text">
+    <p class="rtr-kicker"><img src="{{readathon.logo}}" width="40" height="40" alt=""> Our read-a-thon &middot; {{readathon.date_range}}</p>
+    <h2 id="rtr-title" class="rtr-title">Resolve to <span>Read</span></h2>
+    <p class="rtr-lede">A month of reading together, for every age. Read anything, earn prizes, and raise money for the library along the way. It's free to join.</p>
+    {{#if readathon.before}}
+    <p class="rtr-count"><b>{{readathon.days}}</b> {{readathon.days_word}} to go</p>
+    {{else}}
+    <p class="rtr-count">Claremont has read <b>{{readathon.minutes_label}}</b> minutes so far</p>
+    {{/if}}
+    <p class="rtr-actions">
+      <a class="rtr-btn" href="{{readathon.join_url}}">Join the read-a-thon</a>
+      <a class="rtr-more" href="{{readathon.url}}">Learn more</a>
+    </p>
+  </div>
+  {{{readathon.art}}}
+</section>
+{{/if}}
+{{#if show_zombie_promo}}
+<a class="promo-banner" href="/{{mounts.events}}/adopt-a-zombie">
+  <img src="/img/adopt-a-zombie/og.jpg" width="1200" height="630"
+       alt="Adopt a Zombie: sponsor a Thrill the World dancer and help the Fiske Free Library. Saturday, October 24, 6 PM at the Fiske Free Library, Claremont NH.">
+  <span class="promo-banner-cta">Adopt a zombie for the library &rarr;</span>
+</a>
+{{/if}}
 <ol class="events-list">
   {{#each events}}
   <li class="event">

@@ -304,6 +304,101 @@ label {
     outline-offset: 3px;
 }
 
+/* The read-a-thon's banner on the home page, in its own night-and-lamplight colors */
+.rtr-promo {
+    position: relative;
+    margin: 1.5rem 0 2rem;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #2d3680 0%, #1f2559 70%);
+    color: #e8ebff;
+    box-shadow: 0 4px 14px rgba(31, 37, 89, 0.3);
+}
+.rtr-promo-text {
+    position: relative;
+    z-index: 1;
+    padding: 1.4rem 1.4rem 0;
+    text-align: center;
+}
+.rtr-kicker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: #c9d2ff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.rtr-kicker img {
+    width: 2.2rem;
+    height: 2.2rem;
+}
+.rtr-promo h2.rtr-title {
+    margin: 0.4rem 0 0.5rem;
+    padding: 0;
+    border: 0;
+    color: #fff;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: clamp(2.1rem, 8vw, 3.1rem);
+    font-weight: 600;
+    line-height: 1.05;
+}
+.rtr-title span {
+    color: #ffc83d;
+}
+.rtr-lede {
+    max-width: 32rem;
+    margin: 0 auto 0.9rem;
+    line-height: 1.5;
+}
+.rtr-count {
+    margin: 0 0 1rem;
+    color: #c9d2ff;
+}
+.rtr-count b {
+    color: #ffc83d;
+    font-size: 1.35em;
+}
+.rtr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: 0;
+}
+.rtr-promo a.rtr-btn {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    background: #ffc83d;
+    box-shadow: 0 3px 0 #d99c08;
+    color: #1c1f3f;
+    font-weight: 800;
+    text-decoration: none;
+}
+.rtr-promo a.rtr-btn:hover,
+.rtr-promo a.rtr-btn:focus-visible {
+    background: #ffd666;
+}
+.rtr-promo a.rtr-more {
+    color: #fff;
+    font-weight: 700;
+}
+.rtr-promo a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+.rtr-promo svg {
+    display: block;
+    width: 100%;
+    height: clamp(150px, 32vw, 230px);
+    margin-top: 0.25rem;
+}
+
 /* Responsive styles */
 @media screen and (min-width: 700px) {
     article.contained {
